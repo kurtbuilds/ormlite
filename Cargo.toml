@@ -24,3 +24,10 @@ ormlite = { path = "ormlite", version = "0.25" }
 convert_case = "0.9"
 quote = "1.0"
 itertools = "0.14.0"
+
+# Workaround: rustc strips release artifacts with rust-objcopy, which can leave a
+# 4-byte-aligned LINKEDIT string pool that macOS 27's dyld refuses to dlopen
+# ("mis-aligned LINKEDIT string pool"). Proc-macro dylibs are dlopen'd by rustc,
+# so don't strip host artifacts (build scripts / proc-macros).
+[profile.release.build-override]
+strip = false
